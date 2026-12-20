@@ -1,0 +1,46 @@
+{
+  "runtime": "AWS Strands Agents SDK",
+  "sdk_version": "1.70.0",
+  "provider": "deterministic local policy (not an LLM)",
+  "sdk_tool_results": 2,
+  "tool_verified": true,
+  "tool_calls": [
+    {
+      "tool": "fog_physics",
+      "input": {
+        "visibility_m": 20.0,
+        "speed_kmh": 45.0
+      },
+      "result": {
+        "stopping_distance_m": 40.9,
+        "visibility_margin_m": -20.9,
+        "scenario_label": "Critical",
+        "disclaimer": "Illustrative physics scenario; not validated road-safety advice."
+      }
+    },
+    {
+      "tool": "fog_explanation",
+      "input": {
+        "visibility_m": 20.0,
+        "speed_kmh": 45.0,
+        "language": "en"
+      },
+      "result": {
+        "language": "en",
+        "text": "This is a research simulation. The simulated stopping distance is close to or exceeds visibility. This is not real-world driving advice.",
+        "scenario": {
+          "stopping_distance_m": 40.9,
+          "visibility_margin_m": -20.9,
+          "scenario_label": "Critical",
+          "disclaimer": "Illustrative physics scenario; not validated road-safety advice."
+        },
+        "agent": "deterministic-local",
+        "safety": "not navigation advice"
+      }
+    }
+  ],
+  "llm_inference_performed": false,
+  "response": "This is a research simulation. The simulated stopping distance is close to or exceeds visibility. This is not real-world driving advice.",
+  "status": "sdk_tool_execution_verified",
+  "note": "Actual SDK execution; purely illustrative. Not field validation or navigation advice."
+}

@@ -1,0 +1,46 @@
+{
+  "runtime": "AWS Strands Agents SDK",
+  "sdk_version": "1.70.0",
+  "provider": "deterministic local policy (not an LLM)",
+  "sdk_tool_results": 2,
+  "tool_verified": true,
+  "tool_calls": [
+    {
+      "tool": "fog_physics",
+      "input": {
+        "visibility_m": 180.0,
+        "speed_kmh": 40.0
+      },
+      "result": {
+        "stopping_distance_m": 34.8,
+        "visibility_margin_m": 145.2,
+        "scenario_label": "Lower",
+        "disclaimer": "Illustrative physics scenario; not validated road-safety advice."
+      }
+    },
+    {
+      "tool": "fog_explanation",
+      "input": {
+        "visibility_m": 180.0,
+        "speed_kmh": 40.0,
+        "language": "mr"
+      },
+      "result": {
+        "language": "mr",
+        "text": "हे संशोधनासाठीचे सिम्युलेशन आहे. सिम्युलेशनमध्ये दृश्यतेचे अंतर सकारात्मक आहे. हा प्रत्यक्ष वाहन चालवण्याचा सल्ला नाही.",
+        "scenario": {
+          "stopping_distance_m": 34.8,
+          "visibility_margin_m": 145.2,
+          "scenario_label": "Lower",
+          "disclaimer": "Illustrative physics scenario; not validated road-safety advice."
+        },
+        "agent": "deterministic-local",
+        "safety": "not navigation advice"
+      }
+    }
+  ],
+  "llm_inference_performed": false,
+  "response": "हे संशोधनासाठीचे सिम्युलेशन आहे. सिम्युलेशनमध्ये दृश्यतेचे अंतर सकारात्मक आहे. हा प्रत्यक्ष वाहन चालवण्याचा सल्ला नाही.",
+  "status": "sdk_tool_execution_verified",
+  "note": "Actual SDK execution; purely illustrative. Not field validation or navigation advice."
+}

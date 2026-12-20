@@ -1,0 +1,26 @@
+{
+ "hi":{
+  "test":"आवाज़ की जाँच। यह सिर्फ़ एक उदाहरण है। कोहरे की संभावना है।",
+  "start":"सफ़र शुरू। सड़क पर ध्यान रखें।",
+  "fog":"मौसम के अनुमान में कोहरे की संभावना है। सड़क पर हालात अलग हो सकते हैं।",
+  "low":"मौसम के अनुमान में कम दृश्यता है। सड़क पर हालात अलग हो सकते हैं।",
+  "lost":"मौसम की ताज़ा जानकारी उपलब्ध नहीं है।",
+  "gps":"लोकेशन उपलब्ध नहीं है। जगह के अनुसार अलर्ट रुके हैं।"
+ },
+ "mr":{
+  "test":"आवाजाची चाचणी. हे फक्त उदाहरण आहे. धुक्याची शक्यता आहे.",
+  "start":"प्रवास सुरू झाला. रस्त्याकडे लक्ष द्या.",
+  "fog":"हवामानाच्या अंदाजानुसार धुक्याची शक्यता आहे. रस्त्यावरील परिस्थिती वेगळी असू शकते.",
+  "low":"अंदाजानुसार दृश्यमानता कमी आहे. रस्त्यावरील परिस्थिती वेगळी असू शकते.",
+  "lost":"हवामानाची ताजी माहिती उपलब्ध नाही.",
+  "gps":"स्थान उपलब्ध नाही. स्थानावर आधारित सूचना थांबल्या आहेत."
+ },
+ "en":{
+  "test":"Voice test. This is an example only. Fog is possible.",
+  "start":"Trip started. Keep your attention on the road.",
+  "fog":"The local forecast suggests fog. Road conditions may differ.",
+  "low":"The forecast suggests low visibility. Road conditions may differ.",
+  "lost":"Current weather information is unavailable.",
+  "gps":"Location unavailable. Location based alerts are paused."
+ }
+}

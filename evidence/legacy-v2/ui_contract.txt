@@ -1,0 +1,14 @@
+PASS run
+PASS routes
+PASS judgeDemo
+PASS localAgentButton
+PASS copilotButton
+PASS copilotButton
+PASS copilotButton
+PASS evidenceButton
+PASS agentStatus
+PASS weather
+PASS realRoutes
+PASS routeWeather
+PASS strandsRun
+13 UI interaction checks passed (mock DOM, real local HTTP).

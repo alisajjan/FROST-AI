@@ -1,0 +1,2 @@
+PASS 1366x900: map selection, zoom, search, fog toggle, slider, braking, scenario, demo, agent, multilingual text, network gate, photo, fake camera, offline cached shell; no page errors or external requests
+PASS 390x844: map selection, zoom, search, fog toggle, slider, braking, scenario, demo, agent, multilingual text, network gate, photo, fake camera, offline cached shell; no page errors or external requests

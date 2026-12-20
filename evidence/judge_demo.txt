@@ -1,0 +1,29 @@
+FROST AI | Synthetic trip: two visibility flags and one missing forecast
+{
+  "runtime": "AWS Strands Agents SDK",
+  "sdk_version": "1.70.0",
+  "provider": "deterministic local policy (not an LLM)",
+  "sdk_tool_results": 2,
+  "tool_verified": true,
+  "tool_calls": [
+    {
+      "tool": "inspect_samples",
+      "result": {
+        "covered": 4,
+        "unknown": 1,
+        "signals": 2
+      }
+    },
+    {
+      "tool": "explain_coverage",
+      "result": {
+        "text": "4/5 forecast points. 2 flagged for fog or low visibility. 1 missing. Local fog can be missed.",
+        "language": "en"
+      }
+    }
+  ],
+  "llm_inference_performed": false,
+  "response": "4/5 forecast points. 2 flagged for fog or low visibility. 1 missing. Local fog can be missed.",
+  "status": "sdk_tool_execution_verified",
+  "note": "Local SDK workflow. No field validation or navigation advice."
+}

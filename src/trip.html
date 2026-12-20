@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09121a">
+<title>FROST AI v3.0.0 · Trip companion</title>
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/leaflet.css"><link rel="stylesheet" href="/assets/trip.css">
+</head>
+<body>
+<header><div class="wrap top">
+ <a class="brand" href="/" aria-label="FROST AI home"><span class="snow">❄︎</span> FROST<span>AI</span></a>
+ <nav><a href="/" aria-current="page">Trip companion</a><a href="/lab.html">Simulation lab</a></nav>
+ <button class="textbtn" id="openInfo">How it works</button>
+</div></header>
+<main class="wrap">
+ <div class="title"><div><h1 id="pageHeading">Plan your trip</h1><p id="context">Set up while parked. Keep this page visible for GPS and spoken updates.</p><button id="openReplay" class="textbtn">▶ Watch 62-second demo</button></div><div class="state"><i></i><span id="state">Location off</span></div></div>
+ <div class="grid">
+ <section class="mapCard">
+  <div class="mapTop">
+   <div><span class="cap" id="routeSource">SAVED ROAD ROUTE</span><h2 id="routeTitle">Pune → Lonavala</h2></div>
+   <button class="ghost" id="plan">Change route</button>
+  </div>
+  <div id="mapPane"><div id="map" aria-label="Road map with route, forecast samples and optional GPS position"></div>
+   <div class="mapActions"><button id="fit" title="Show whole route">Fit route</button><button id="follow" hidden>Follow GPS</button></div>
+   <div id="tileNote" hidden></div>
+  </div>
+  <div class="mapFoot"><span id="roadSummary">Loading road data…</span><span id="mapSource">Saved regional map</span></div>
+  <div id="alternatives" hidden></div>
+  <div id="routeWx">
+   <div class="row"><h3>Along the route</h3><button id="checkRoute" class="ghost">Check forecast</button></div>
+   <p id="routeInfo">Check five places at estimated arrival times. The model can miss local fog.</p>
+   <div id="samples"></div>
+   <button class="textbtn" id="compare" hidden>Compare forecasts · 5 points per route</button>
+   <div id="compared" role="status"></div>
+   <div id="aws" hidden><button id="briefBtn" class="textbtn">Run local Strands brief</button><p id="briefText" role="status"></p></div>
+  </div>
+ </section>
+ <aside>
+  <section id="brief">
+   <div class="row"><span class="cap" id="wxSource">START · MODEL FORECAST</span><span id="wxAge"></span></div>
+   <div class="readout"><span id="wxVis">—</span><span id="wxUnit">visibility</span><span class="mist" aria-hidden="true">≋</span></div>
+   <h2 id="wxLabel">Forecast off</h2>
+   <p id="wxDetail" role="status">Enable weather to check the starting point or your GPS area.</p>
+   <div id="future" hidden></div>
+   <div class="row mini"><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather by Open-Meteo</a><button class="textbtn" id="refresh" disabled>Refresh</button></div>
+  </section>
+  <section id="tripControls">
+   <div id="before">
+    <h3>Trip settings</h3>
+    <label class="toggle"><span><b>Street map</b><small>Send viewed areas to OpenStreetMap</small></span><input type="checkbox" id="tiles"></label>
+    <label class="toggle"><span><b>Weather updates</b><small>Send approximate locations to Open-Meteo</small></span><input id="weather" type="checkbox"></label>
+   </div>
+   <label class="toggle"><span><b>Voice alerts</b><small id="voiceDetail">Spoken on this device</small></span><input id="voice" type="checkbox" checked></label>
+   <div class="voiceRow"><select id="lang" aria-label="Alert language"><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="en">English</option></select><button id="testVoice" class="ghost">Test voice</button></div>
+   <div id="voiceMessage" aria-live="polite"></div>
+   <button class="primary" id="start">Start trip with GPS</button><button class="primary" id="end" hidden>End trip</button>
+   <p id="gpsDetail">Uses location while open. No background alerts. Turn on weather for forecast alerts.</p>
+   <p id="ann" role="status"></p>
+  </section>
+ </aside>
+ </div>
+ <div class="note"><strong>Forecast only.</strong> Visibility can change faster than the forecast. This prototype cannot see fog ahead, certify a safe route or give driving instructions. Leave the controls to a passenger.</div>
+ <footer><span>FROST AI · Ali Sajjan</span><a href="/lab.html#agent">AWS Strands lab</a><a href="/lab.html#camera">Camera lab</a><button class="textbtn" id="clear">Clear session</button></footer>
+</main>
+<dialog id="planner">
+ <form id="routeForm">
+  <div class="row"><h2>Choose a route</h2><button class="textbtn" type="button" id="closePlan">Close</button></div>
+  <p>Pick a saved place or enter latitude, longitude. The saved Pune–Lonavala route works offline.</p>
+  <label class="entry">From<input id="from" list="places" value="Pune" required maxlength="70" autocomplete="off"></label>
+  <button type="button" class="textbtn" id="locate">Use my location once</button>
+  <label class="entry">To<input id="to" list="places" value="Lonavala" required maxlength="70" autocomplete="off"></label>
+  <datalist id="places"></datalist>
+  <button type="button" id="swap" class="textbtn">Swap endpoints</button>
+  <label class="toggle"><span><b>OSRM route request</b><small>Send both endpoints to the public OSRM demo server. Requests may be logged.</small></span><input id="routing" type="checkbox"></label>
+  <p id="planError" role="status"></p>
+  <button class="primary" id="buildRoute" type="submit">Find road route</button>
+  <button type="button" class="ghost" id="restore">Use saved Pune–Lonavala route</button>
+ </form>
+</dialog>
+<dialog id="info"><div class="row"><h2>How it works</h2><button class="textbtn" id="closeInfo">Close</button></div>
+<p>Before leaving, choose a route and test the voice. Turn on weather to check forecasts. Start trip requests GPS. Keep this page open in the foreground. Hidden tabs and locked screens stop monitoring.</p>
+<p>Open-Meteo provides a weather model for the area. FROST speaks for a fog code (45 or 48) or forecast visibility below 1 km. This is a prototype trigger, not a driving threshold. Similar notices are spaced out. Missing updates are announced separately. A quiet app does not mean clear roads.</p>
+<p>The trip checks your current area about every five minutes, or after moving 2 km with at least a minute between requests. Route checks are separate snapshots based on estimated travel time. No traffic or lane-level information is included.</p>
+<p>The map uses a saved OpenStreetMap extract around Pune. Street tiles, forecasts and routing each require consent. Tile areas can reveal your vicinity. Weather coordinates are rounded to 0.01°. Route endpoints use more precision. Session data stays in memory, with no tracking history saved by the app. Providers can receive your IP address and log requests.</p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>, ODbL. Regional extract from Geofabrik. Routing by OSRM. Forecasts from <a href="https://open-meteo.com" target="_blank" rel="noreferrer">Open-Meteo</a>, CC BY 4.0. Voice clips synthesized locally with eSpeak NG. Educational, non-commercial prototype.</p>
+</dialog>
+<dialog id="replayDialog" aria-labelledby="demoTitle">
+ <div class="row"><h2 id="demoTitle">Trip replay</h2><button id="closeReplay" class="textbtn">Close</button></div>
+ <p>Real route · archived forecast · simulated fog and movement · recorded local Strands run</p>
+ <canvas id="replayCanvas" width="1280" height="720" aria-label="Pune to Lonavala weather and audio demonstration"></canvas>
+ <div class="row player"><button id="play" class="ghost" disabled>Play</button>
+ <input id="seek" type="range" aria-label="Demo position in seconds" min="0" max="62" step=".1" value="0" disabled>
+ <span id="elapsed">0 / 62 s</span></div>
+ <div id="replayStatus" role="status">Loading saved demo…</div>
+</dialog>
+<script src="/assets/replay.js"></script><script src="/assets/player.js"></script>
+<script src="/assets/leaflet.js"></script><script src="/assets/engine.js"></script><script src="/assets/region.js"></script><script src="/assets/trip.js"></script>
+</body></html>

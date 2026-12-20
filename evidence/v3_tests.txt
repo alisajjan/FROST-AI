@@ -1,0 +1,35 @@
+Python 3.12.16
+v24.24.0
+----------------------------------------------------------------------
+Ran 66 tests in 1.166s
+
+OK
+trip_contract
+PASS: route geometry, arrival times, bad data rejection, expiry, GPS quality, refresh limits and speech deduplication.
+PASS: route comparison handles partial coverage, total outage and malformed responses.
+trip_flow
+PASS: explicit opt-ins, GPS rounding, automatic fog audio, repeated fixes, signal expiry, hidden pause/resume, stop, GPS-only mode, denial, three language clips (mock sensors).
+camera_contract
+PASS: camera synthetic pixel contrast, restart cleanup, capture, stop, denied permission, late-stream race, wrong file, oversized file, pagehide (mock canvas/device).
+offline_contract
+PASS: 15 physics cases + demo + 3 copilot outputs match Python; worker install/activate, shell, POST calculation, 6 GET endpoints, 3 denied providers, cross-origin no interception (mock worker, no real browser).
+ui_contract
+PASS run
+PASS routes
+PASS judgeDemo
+PASS localAgentButton
+PASS copilotButton
+PASS copilotButton
+PASS copilotButton
+PASS evidenceButton
+PASS agentStatus
+PASS weather
+PASS realRoutes
+PASS routeWeather
+PASS strandsRun
+13 UI interaction checks passed (mock DOM, real local HTTP).
+PASS: SDK command reproduced the recorded synthetic result.
+PASS: 18 bundled audio files decoded.
+stream|codec_name=h264|width=1280|height=720|duration=62.000000
+stream|codec_name=aac|duration=62.000000
+PASS: H.264 demo and audio decoded.

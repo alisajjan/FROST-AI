@@ -1,0 +1,53 @@
+{
+  "status": "synthetic_pipeline_test_only",
+  "synthetic": true,
+  "field_validation_completed": false,
+  "observations": 2,
+  "forecasts": 2,
+  "rejected_forecasts": 0,
+  "matched": 2,
+  "coverage": 1.0,
+  "exclusions": {},
+  "match_limits": {
+    "distance_km": 5,
+    "minutes": 30
+  },
+  "metrics": {
+    "count": 2,
+    "mae_m": 25.0,
+    "bias_m": -5.0,
+    "rmse_m": 25.495,
+    "status": "descriptive_only_not_independent_validation"
+  },
+  "pairs": [
+    {
+      "observation_id": "demo-o1",
+      "forecast_id": "demo-f1",
+      "observation_source": "SYNTHETIC fixture",
+      "forecast_source": "SYNTHETIC fixture",
+      "observed_visibility_m": 100,
+      "forecast_visibility_m": 120,
+      "method": "instrument",
+      "time_delta_minutes": 0.0,
+      "distance_km": 0.0,
+      "observed_at": "2026-01-01T06:00:00Z",
+      "forecast_issued_at": "2026-01-01T05:00:00Z",
+      "forecast_valid_at": "2026-01-01T06:00:00Z"
+    },
+    {
+      "observation_id": "demo-o2",
+      "forecast_id": "demo-f2",
+      "observation_source": "SYNTHETIC fixture",
+      "forecast_source": "SYNTHETIC fixture",
+      "observed_visibility_m": 200,
+      "forecast_visibility_m": 170,
+      "method": "instrument",
+      "time_delta_minutes": 0.0,
+      "distance_km": 0.0,
+      "observed_at": "2026-01-01T07:00:00Z",
+      "forecast_issued_at": "2026-01-01T05:00:00Z",
+      "forecast_valid_at": "2026-01-01T07:00:00Z"
+    }
+  ],
+  "note": "Descriptive paired errors only. Source provenance and independence must be verified; these metrics cannot establish road safety."
+}

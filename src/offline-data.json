@@ -1,0 +1,91 @@
+{
+  "messages": {
+    "hi": {
+      "intro": "यह एक रिसर्च सिमुलेशन है।",
+      "low": "सिमुलेशन में दृश्यता और रुकने की दूरी के बीच पर्याप्त अंतर है।",
+      "high": "सिमुलेशन में रुकने की दूरी दृश्यता के करीब या उससे अधिक है।",
+      "end": "यह वास्तविक ड्राइविंग सलाह नहीं है।"
+    },
+    "en": {
+      "intro": "This is a research simulation.",
+      "low": "The simulated visibility margin is positive.",
+      "high": "The simulated stopping distance is close to or exceeds visibility.",
+      "end": "This is not real-world driving advice."
+    },
+    "mr": {
+      "intro": "हे संशोधनासाठीचे सिम्युलेशन आहे.",
+      "low": "सिम्युलेशनमध्ये दृश्यतेचे अंतर सकारात्मक आहे.",
+      "high": "सिम्युलेशनमध्ये थांबण्याचे अंतर दृश्यतेजवळ किंवा त्यापेक्षा जास्त आहे.",
+      "end": "हा प्रत्यक्ष वाहन चालवण्याचा सल्ला नाही."
+    }
+  },
+  "routes": [
+    {
+      "id": "A",
+      "name": "Valley Road",
+      "distance_km": 12.4,
+      "speed_kmh": 45,
+      "visibility_m": 80
+    },
+    {
+      "id": "B",
+      "name": "Ridge Road",
+      "distance_km": 16.2,
+      "speed_kmh": 40,
+      "visibility_m": 220
+    },
+    {
+      "id": "C",
+      "name": "Town Bypass",
+      "distance_km": 14.1,
+      "speed_kmh": 35,
+      "visibility_m": 140
+    }
+  ],
+  "evidence": {
+    "build": "3.0.0",
+    "safety": "Not navigation or driving safety advice",
+    "features": [
+      {
+        "name": "Trip map",
+        "status": "real road data",
+        "validation": "Saved OSM map and OSRM Pune to Lonavala route. Online street tiles and OSRM requests require opt-in."
+      },
+      {
+        "name": "Five-point route forecast",
+        "status": "model estimates",
+        "validation": "Public route checked with Open-Meteo. Timing is approximate. Partial coverage and missing data tested with fixtures."
+      },
+      {
+        "name": "Foreground GPS and voice",
+        "status": "prototype",
+        "validation": "GPS quality, loss, stop, duplicate suppression and audio events tested with simulated sensors. Test the voice before departure."
+      },
+      {
+        "name": "Offline shell",
+        "status": "contract checked",
+        "validation": "Local map, demo and lab assets included. No live weather or routing offline. Physical installation unverified."
+      },
+      {
+        "name": "AWS Strands Agents",
+        "status": "verified local SDK execution",
+        "validation": "Two tool results with Strands 1.70.0. Deterministic local provider. Hosted replay reads a saved trace. No LLM inference."
+      },
+      {
+        "name": "Stopping distance and route lab",
+        "status": "simulation",
+        "validation": "Synthetic inputs and simplified physics. No speed recommendations."
+      },
+      {
+        "name": "Camera visual cue analysis",
+        "status": "experimental",
+        "validation": "Synthetic camera checks only. Contrast cannot identify fog or measure distance."
+      },
+      {
+        "name": "Road-level fog validation",
+        "status": "pending",
+        "validation": "No field observations or accuracy estimate."
+      }
+    ]
+  }
+}

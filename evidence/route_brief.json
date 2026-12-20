@@ -1,0 +1,28 @@
+{
+  "runtime": "AWS Strands Agents SDK",
+  "sdk_version": "1.70.0",
+  "provider": "deterministic local policy (not an LLM)",
+  "sdk_tool_results": 2,
+  "tool_verified": true,
+  "tool_calls": [
+    {
+      "tool": "inspect_samples",
+      "result": {
+        "covered": 5,
+        "unknown": 0,
+        "signals": 0
+      }
+    },
+    {
+      "tool": "explain_coverage",
+      "result": {
+        "text": "पाँच में से 5 जगहों का अनुमान मिला। 0 जगह कोहरे या कम दृश्यता का संकेत है। 0 जगह डेटा नहीं मिला। स्थानीय कोहरा छूट सकता है।",
+        "language": "hi"
+      }
+    }
+  ],
+  "llm_inference_performed": false,
+  "response": "पाँच में से 5 जगहों का अनुमान मिला। 0 जगह कोहरे या कम दृश्यता का संकेत है। 0 जगह डेटा नहीं मिला। स्थानीय कोहरा छूट सकता है।",
+  "status": "sdk_tool_execution_verified",
+  "note": "Local SDK workflow. No field validation or navigation advice."
+}
